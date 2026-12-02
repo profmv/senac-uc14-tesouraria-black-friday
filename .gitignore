@@ -3,3 +3,4 @@ artifacts/*.pdf
 artifacts/*.log
 artifacts/__pycache__/
 docs/prompt/
+!artifacts/laboratorio-excel-dois-grupos.pdf

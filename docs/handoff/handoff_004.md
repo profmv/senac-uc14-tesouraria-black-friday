@@ -54,3 +54,11 @@ INTERRUPTED at step 1 by the context limit. Two runs of artifacts/build_lab_xlsx
 ## Resume prompt
 
 Continue in /home/user/senac-uc14-tesouraria-black-friday on branch claude/vigilant-brahmagupta-ipkdll. Read docs/handoff/handoff_004.md and artifacts/laboratorio-excel-dois-grupos.md. Finish the "Next steps" list from the first step whose output file is missing or unverified, then commit, push and send the PDF and XLSX to the teacher.
+
+## Update 2026-12-02 21:40: second teacher request (same session)
+
+- New request: (a) an animated, interactive slideshow that explains the Minha Meta activity, published as a sub-path of the same GitHub Pages site, with a different visual, background images like the three the teacher attached, particles and SVG motion; (b) the XLSX with live formulas and annotations of a well-done example.
+- The teacher invoked the skill delegacao-por-niveis for this request: delegate.
+- Launched in background at 21:40: Opus subagent for minha-meta.html + assets/minha-meta.css + assets/minha-meta.js + assets/media/minha-meta/; Sonnet subagent to fix artifacts/build_lab_xlsx.py, add annotations, recalc and assert values.
+- Attached images (session scratch, not durable): /tmp/claude-0/-home-user-senac-uc14-tesouraria-black-friday/1c31bad2-de66-44aa-8850-c06a645fcc41/images/1.jpg, 2.jpg, 3.jpg. They must be copied into assets/media/minha-meta/ to survive.
+- After both finish: review their reports, run `python3 artifacts/verify_lesson.py`, commit, push, send files with SendUserFile. GitHub Pages publishes from main, so the new page goes live only after the branch is merged (no PR unless the teacher asks).
