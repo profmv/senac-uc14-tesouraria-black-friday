@@ -12,6 +12,8 @@ A three-hour, Brazilian Portuguese classroom simulation for the Senac Paraná Te
 4. During round three, reveal the solution and vary the chart horizon from one to twelve months. The four-month decision and six-month revolving-credit example stay fixed in the answer.
 5. At 21:20, compare the timing and size of cash movements. Close at 22:00 with individual explanations and introduce the 02/12 Excel lesson.
 
+In the 02/12 Excel lesson, project [Minha Meta](minha-meta.html) to introduce the final individual mission: each student picks a personal goal and finds in the MinhaMeta sheet how many months it takes to reach it.
+
 ## Controls and storage
 
 | Action | Control |

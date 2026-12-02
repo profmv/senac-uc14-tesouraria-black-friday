@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Missão final da aula de tesouraria: cada aluno escolhe uma meta pessoal e descobre no Excel em quantos meses chega lá, guardando e aplicando.">
+  <meta name="theme-color" content="#23493a">
+  <title>Minha Meta | Missão final</title>
+  <link rel="stylesheet" href="assets/minha-meta.css">
+  <script defer src="assets/minha-meta.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="mm-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+      <symbol id="mm-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="mm-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h5v-6h4v6h5V10"/></symbol>
+      <symbol id="mm-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><path d="M12 9.5v5"/></symbol>
+      <symbol id="mm-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+      <symbol id="mm-moto" viewBox="0 0 24 24"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9 10h5l4.5 6.5M14 10l-2-3.5h-3M9 10l3 6.5h3"/></symbol>
+      <symbol id="mm-trip" viewBox="0 0 24 24"><rect x="4" y="7.5" width="16" height="12" rx="2"/><path d="M9 7.5V5h6v2.5M8 7.5v12m8-12v12"/></symbol>
+      <symbol id="mm-course" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></symbol>
+      <symbol id="mm-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+      <symbol id="mm-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol>
+      <symbol id="mm-wallet" viewBox="0 0 24 24"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1z"/><path d="M4 7l11-3v3M16 13.5h4"/></symbol>
+      <symbol id="mm-income" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></symbol>
+      <symbol id="mm-pie" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 6.2"/></symbol>
+      <symbol id="mm-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4.5M12 17.5v.01"/></symbol>
+      <symbol id="mm-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+      <symbol id="mm-bulb" viewBox="0 0 24 24"><path d="M9 17h6M10 20.5h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+      <symbol id="mm-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="mm-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></symbol>
+      <symbol id="mm-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21h4M12 3v2"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="backdrop" aria-hidden="true">
+    <div class="bg bg-barco kb-1" data-bg="0"></div>
+    <div class="bg bg-ilha kb-2" data-bg="1"></div>
+    <div class="bg bg-ilha kb-3" data-bg="2"></div>
+    <div class="bg bg-terraco kb-1" data-bg="3"></div>
+    <div class="bg bg-ilha kb-4" data-bg="4"></div>
+    <div class="bg bg-barco kb-2" data-bg="5"></div>
+    <div class="bg bg-ilha kb-1" data-bg="6"></div>
+    <div class="bg bg-terraco kb-3" data-bg="7"></div>
+    <div class="bg bg-barco kb-4" data-bg="8"></div>
+    <div class="bg bg-ilha kb-3" data-bg="9"></div>
+    <div class="bg bg-terraco kb-2" data-bg="10"></div>
+    <div class="wash"></div>
+  </div>
+  <canvas class="particles" id="particles" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Voltar à central da aula">
+      <svg class="icon" aria-hidden="true"><use href="#mm-home"></use></svg><span>Central da aula</span>
+    </a>
+    <p class="mission-tag"><svg class="icon" aria-hidden="true"><use href="#mm-coin"></use></svg>Missão final / Minha Meta</p>
+  </header>
+
+  <main class="stage" id="stage">
+
+    <!-- 1. Capa -->
+    <section class="slide slide-cover" id="capa" aria-labelledby="t-capa" data-title="Capa">
+      <div class="layout layout-cover">
+        <div class="card card-cover">
+          <svg class="art art-boat" viewBox="0 0 320 260" role="img" aria-label="Barco de papel navegando sobre as nuvens, com dois balões subindo">
+            <g class="balloon b1"><path d="M60 30c-20 0-32 16-32 32 0 20 22 34 30 44h4c8-10 30-24 30-44 0-16-12-32-32-32z" fill="#e9b949" stroke="#6b4a1a" stroke-width="2"/><path d="M60 30v76M44 38c-6 20 0 50 16 68M76 38c6 20 0 50-16 68" fill="none" stroke="#6b4a1a" stroke-width="1.5"/><path d="M54 106l-3 12m15-12 3 12" stroke="#6b4a1a" stroke-width="1.5"/><rect x="50" y="118" width="20" height="12" rx="2" fill="#a8693d"/></g>
+            <g class="balloon b2"><path d="M262 60c-14 0-22 11-22 22 0 14 15 23 20 30h4c5-7 20-16 20-30 0-11-8-22-22-22z" fill="#c9b6e4" stroke="#4f3f73" stroke-width="2"/><path d="M262 60v52" stroke="#4f3f73" stroke-width="1.5"/><rect x="255" y="120" width="14" height="9" rx="2" fill="#a8693d"/><path d="M258 112l-2 8m10-8 2 8" stroke="#4f3f73" stroke-width="1.5"/></g>
+            <g class="boat">
+              <path d="M40 180h240l-40 50H80z" fill="#3c9a58" stroke="#1f4d31" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M160 180h120l-40 50h-80z" fill="#e8c14a" stroke="#1f4d31" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M100 180l60-90 60 90z" fill="#e8c14a" stroke="#1f4d31" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M160 90v90" stroke="#1f4d31" stroke-width="2"/>
+              <path d="M100 205h50m30 0h50" stroke="#1f4d31" stroke-width="1.5" stroke-dasharray="6 6"/>
+            </g>
+            <g class="clouds" fill="#fff6f0" opacity=".95"><ellipse cx="70" cy="238" rx="60" ry="16"/><ellipse cx="160" cy="246" rx="80" ry="14"/><ellipse cx="260" cy="236" rx="56" ry="15"/></g>
+          </svg>
+          <p class="kicker" data-anim>Missão final / individual / 25 minutos</p>
+          <h1 id="t-capa" data-anim>Minha Meta<span>Em quantos meses eu chego lá?</span></h1>
+          <p class="lead" data-anim>Você escolhe uma meta pessoal e descobre no Excel quanto tempo leva para chegar lá guardando todo mês, com e sem aplicar o dinheiro.</p>
+          <p class="hint" data-anim>Desconto, pagamento à vista, juros compostos e aplicação: tudo o que as quatro rodadas ensinaram, agora a favor de um sonho seu.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Escolha da meta -->
+    <section class="slide" id="escolha" aria-labelledby="t-escolha" data-title="Escolha a meta">
+      <div class="layout layout-split">
+        <div class="card">
+          <p class="step" data-anim>Passo 1</p>
+          <h2 id="t-escolha" data-anim>Escolha uma meta pessoal</h2>
+          <p data-anim>Toque em uma ideia ou pense na sua. A meta vai para a célula B1.</p>
+          <div class="chips" role="group" aria-label="Ideias de meta" data-anim>
+            <button type="button" class="chip" data-goal="Celular novo" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#mm-phone"></use></svg>Celular novo</button>
+            <button type="button" class="chip" data-goal="Moto" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#mm-moto"></use></svg>Moto</button>
+            <button type="button" class="chip" data-goal="Viagem" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#mm-trip"></use></svg>Viagem</button>
+            <button type="button" class="chip" data-goal="Curso" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#mm-course"></use></svg>Curso</button>
+            <button type="button" class="chip" data-goal="Reserva de emergência" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#mm-shield"></use></svg>Reserva de emergência</button>
+          </div>
+          <p class="goal-line" data-anim aria-live="polite">Minha meta: <strong data-goal-name>Celular novo</strong></p>
+        </div>
+        <div class="card card-soft">
+          <h3 data-anim>Antes de abrir o Excel, anote no papel</h3>
+          <ul class="checklist">
+            <li data-anim><svg class="icon" aria-hidden="true"><use href="#mm-tag"></use></svg><span><strong>Preço</strong> da meta hoje</span></li>
+            <li data-anim><svg class="icon" aria-hidden="true"><use href="#mm-wallet"></use></svg><span><strong>Quanto você já tem</strong> guardado</span></li>
+            <li data-anim><svg class="icon" aria-hidden="true"><use href="#mm-income"></use></svg><span>Sua <strong>renda</strong> mensal</span></li>
+            <li data-anim><svg class="icon" aria-hidden="true"><use href="#mm-pie"></use></svg><span>Que <strong>parte da renda</strong> consegue guardar</span></li>
+          </ul>
+          <p class="note" data-anim><svg class="icon" aria-hidden="true"><use href="#mm-lock"></use></svg>Prefere não usar os seus números? Use os do exemplo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Por que -->
+    <section class="slide" id="rodadas" aria-labelledby="t-rodadas" data-title="Por que esta missão">
+      <div class="layout layout-wide">
+        <div class="card">
+          <p class="step" data-anim>Por que esta missão</p>
+          <h2 id="t-rodadas" data-anim>A aba MinhaMeta junta as quatro rodadas</h2>
+          <svg class="art art-path" viewBox="0 0 900 230" role="img" aria-label="Caminho com quatro paradas: desconto, pagar à vista, custo do crédito e dinheiro aplicado, até a meta">
+            <path class="trail-bg" d="M30 170C140 170 150 60 260 60S390 180 500 170 640 50 740 60 850 120 870 120" pathLength="1"/>
+            <path class="trail" d="M30 170C140 170 150 60 260 60S390 180 500 170 640 50 740 60 850 120 870 120" pathLength="1"/>
+            <g class="stop s1"><circle cx="110" cy="152" r="22"/><text x="110" y="159">1</text></g>
+            <g class="stop s2"><circle cx="300" cy="72" r="22"/><text x="300" y="79">2</text></g>
+            <g class="stop s3"><circle cx="520" cy="166" r="22"/><text x="520" y="173">3</text></g>
+            <g class="stop s4"><circle cx="720" cy="58" r="22"/><text x="720" y="65">4</text></g>
+            <g class="flag"><path d="M870 120V64" stroke="#23493a" stroke-width="4"/><path d="M872 66l40 12-40 12z" fill="#c4566c"/></g>
+          </svg>
+          <ol class="rounds">
+            <li data-anim><strong>Rodada 1: desconto.</strong> O preço da meta à vista, com desconto.</li>
+            <li data-anim><strong>Rodada 2: pagar à vista.</strong> Esperar, juntar e pagar sem juros.</li>
+            <li data-anim><strong>Rodada 3: custo do crédito.</strong> Comprar hoje a prazo, em juros compostos.</li>
+            <li data-anim><strong>Rodada 4: dinheiro aplicado.</strong> O saldo guardado rende todo mês.</li>
+          </ol>
+          <p class="note" data-anim>As taxas do exemplo, 1% ao mês na aplicação e 5% ao mês no crédito, são as mesmas das Rodadas 4 e 3.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Celulas amarelas -->
+    <section class="slide" id="celulas" aria-labelledby="t-celulas" data-title="Células amarelas">
+      <div class="layout layout-split layout-split-wide">
+        <div class="card">
+          <p class="step" data-anim>Passo 2</p>
+          <h2 id="t-celulas" data-anim>As células amarelas são os seus dados</h2>
+          <p data-anim>Só elas mudam. Todo o resto da aba é fórmula que puxa daqui.</p>
+          <p class="rule" data-anim><svg class="icon" aria-hidden="true"><use href="#mm-alert"></use></svg><span><strong>Regra de ouro:</strong> nenhum dado do problema digitado dentro de fórmula.</span></p>
+          <p class="note" data-anim>Os valores da tabela são o exemplo. Cada aluno troca pelos seus.</p>
+        </div>
+        <div class="card card-sheet" data-anim>
+          <table class="sheet">
+            <caption>Aba MinhaMeta, células de entrada</caption>
+            <thead><tr><th scope="col">Célula</th><th scope="col">Conteúdo</th><th scope="col">Exemplo</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">B1</th><td>Minha meta (texto)</td><td class="in" data-goal-name>Celular novo</td></tr>
+              <tr><th scope="row">B2</th><td>Preço hoje</td><td class="in">R$ 3.000,00</td></tr>
+              <tr><th scope="row">B3</th><td>Desconto à vista</td><td class="in">10%</td></tr>
+              <tr><th scope="row">B4</th><td>Quanto já tenho guardado</td><td class="in">R$ 300,00</td></tr>
+              <tr><th scope="row">B5</th><td>Minha renda mensal</td><td class="in">R$ 1.500,00</td></tr>
+              <tr><th scope="row">B6</th><td>Parte da renda que vou guardar</td><td class="in">10%</td></tr>
+              <tr><th scope="row">B7</th><td>Taxa da aplicação ao mês</td><td class="in">1%</td></tr>
+              <tr><th scope="row">B8</th><td>Taxa do crédito ao mês</td><td class="in">5%</td></tr>
+              <tr><th scope="row">B9</th><td>Meses do crédito</td><td class="in">4</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Meta a vista e deposito -->
+    <section class="slide" id="contas" aria-labelledby="t-contas" data-title="Meta e depósito">
+      <div class="layout layout-wide">
+        <div class="card">
+          <p class="step" data-anim>Passo 3</p>
+          <h2 id="t-contas" data-anim>Quanto custa a meta e quanto entra por mês</h2>
+          <div class="stats-row">
+            <div class="stats">
+              <article class="stat" data-anim>
+                <h3><span class="cell">B11</span>Valor da meta à vista</h3>
+                <p class="big" data-count="2700" data-format="brl">R$ 2.700,00</p>
+                <code>=B2*(1-B3)</code>
+                <p class="small">R$ 3.000,00 com 10% de desconto</p>
+              </article>
+              <article class="stat" data-anim>
+                <h3><span class="cell">B12</span>Depósito mensal</h3>
+                <p class="big" data-count="150" data-format="brl">R$ 150,00</p>
+                <code>=B5*B6</code>
+                <p class="small">10% de uma renda de R$ 1.500,00</p>
+              </article>
+              <article class="stat" data-anim>
+                <h3><span class="cell">B13</span>Falta hoje</h3>
+                <p class="big" data-count="2400" data-format="brl">R$ 2.400,00</p>
+                <code>=B11-B4</code>
+                <p class="small">já tenho R$ 300,00 guardados</p>
+              </article>
+            </div>
+            <svg class="art art-piggy" viewBox="0 0 220 200" role="img" aria-label="Cofrinho recebendo uma moeda">
+              <g class="coin-drop"><circle cx="112" cy="30" r="14" fill="#e9b949" stroke="#7a5512" stroke-width="2.5"/><path d="M112 23v14" stroke="#7a5512" stroke-width="2.5"/></g>
+              <g class="piggy">
+                <ellipse cx="110" cy="122" rx="78" ry="56" fill="#f2b3bd" stroke="#8f3a4d" stroke-width="3"/>
+                <path d="M62 80l-6-26 28 16" fill="#f2b3bd" stroke="#8f3a4d" stroke-width="3" stroke-linejoin="round"/>
+                <ellipse cx="186" cy="124" rx="16" ry="20" fill="#eea0ad" stroke="#8f3a4d" stroke-width="3"/>
+                <circle cx="182" cy="118" r="2.5" fill="#8f3a4d"/><circle cx="190" cy="130" r="2.5" fill="#8f3a4d"/>
+                <circle cx="152" cy="104" r="4" fill="#3a2a2e"/>
+                <path d="M96 72h32" stroke="#8f3a4d" stroke-width="5" stroke-linecap="round"/>
+                <rect x="62" y="166" width="18" height="22" rx="4" fill="#eea0ad" stroke="#8f3a4d" stroke-width="3"/>
+                <rect x="138" y="166" width="18" height="22" rx="4" fill="#eea0ad" stroke="#8f3a4d" stroke-width="3"/>
+                <path d="M32 118c-14-4-14 14-2 12" fill="none" stroke="#8f3a4d" stroke-width="3" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Mes a mes -->
+    <section class="slide" id="mes-a-mes" aria-labelledby="t-mes" data-title="Mês a mês">
+      <div class="layout layout-chart">
+        <div class="card">
+          <p class="step" data-anim>Passo 4</p>
+          <h2 id="t-mes" data-anim>Mês a mês, do mês 0 ao 60</h2>
+          <p data-anim>Na linha 20 vão os títulos. A tabela começa na linha 21, no mês 0.</p>
+          <dl class="formulas">
+            <div data-anim><dt>Mês</dt><dd><code>A21: 0</code><code>A22: =A21+1</code></dd></div>
+            <div data-anim><dt><span class="sw sw-blue" aria-hidden="true"></span>Aplicando</dt><dd><code>B21: =$B$4</code><code>B22: =B21*(1+$B$7)+$B$12</code></dd></div>
+            <div data-anim><dt><span class="sw sw-orange" aria-hidden="true"></span>Sem aplicar</dt><dd><code>C21: =$B$4</code><code>C22: =C21+$B$12</code></dd></div>
+            <div data-anim><dt>Chegou?</dt><dd><code>D21: =SE(B21&gt;=$B$11;"SIM";"")</code></dd></div>
+          </dl>
+          <p class="small" data-anim>Preencha tudo para baixo até a linha 81. O primeiro SIM é o mês da meta.</p>
+        </div>
+        <div class="card card-chart" data-anim>
+          <h3 class="chart-title">Saldo guardado, exemplo do celular</h3>
+          <ul class="legend">
+            <li><span class="sw sw-blue" aria-hidden="true"></span>Aplicando a 1% ao mês</li>
+            <li><span class="sw sw-orange" aria-hidden="true"></span>Sem aplicar</li>
+            <li><span class="sw sw-goal" aria-hidden="true"></span>Meta à vista</li>
+          </ul>
+          <svg class="chart" id="chart" viewBox="0 0 640 340" role="img" aria-labelledby="chart-desc"><desc id="chart-desc">Linhas do saldo mês a mês. Aplicando, o saldo passa a meta de R$ 2.700,00 no mês 15, com R$ 2.762,83. Sem aplicar, chega no mês 16.</desc></svg>
+          <p class="chart-note">Aplicando, a meta chega no <strong>mês 15</strong> (saldo de R$ 2.762,83). Sem aplicar, no <strong>mês 16</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Simulador -->
+    <section class="slide" id="simulador" aria-labelledby="t-sim" data-title="Simulador">
+      <div class="layout layout-sim">
+        <div class="card card-controls">
+          <p class="step" data-anim>Passo 5</p>
+          <h2 id="t-sim" data-anim>Teste antes de digitar</h2>
+          <form class="sim" id="sim" data-anim>
+            <label class="field" for="sim-preco"><span>B2 Preço hoje</span><output id="out-preco" for="sim-preco">R$ 3.000,00</output>
+              <input id="sim-preco" type="range" min="100" max="20000" step="50" value="3000"></label>
+            <label class="field" for="sim-desconto"><span>B3 Desconto à vista</span><output id="out-desconto" for="sim-desconto">10%</output>
+              <input id="sim-desconto" type="range" min="0" max="50" step="1" value="10"></label>
+            <label class="field" for="sim-guardado"><span>B4 Já tenho guardado</span><output id="out-guardado" for="sim-guardado">R$ 300,00</output>
+              <input id="sim-guardado" type="range" min="0" max="10000" step="50" value="300"></label>
+            <label class="field" for="sim-renda"><span>B5 Renda mensal</span><output id="out-renda" for="sim-renda">R$ 1.500,00</output>
+              <input id="sim-renda" type="range" min="0" max="10000" step="50" value="1500"></label>
+            <label class="field" for="sim-parte"><span>B6 Parte que vou guardar</span><output id="out-parte" for="sim-parte">10%</output>
+              <input id="sim-parte" type="range" min="0" max="60" step="1" value="10"></label>
+            <label class="field" for="sim-taxa"><span>B7 Aplicação ao mês</span><output id="out-taxa" for="sim-taxa">1%</output>
+              <input id="sim-taxa" type="range" min="0" max="3" step="0.1" value="1"></label>
+          </form>
+          <button type="button" class="btn-ghost" id="sim-reset" data-anim><svg class="icon" aria-hidden="true"><use href="#mm-reset"></use></svg>Voltar ao exemplo</button>
+        </div>
+        <div class="card card-results" data-anim>
+          <p class="res-goal">Meta: <strong data-goal-name>Celular novo</strong></p>
+          <div class="res-mini">
+            <p><span>Meta à vista (B11)</span><strong id="res-meta">R$ 2.700,00</strong></p>
+            <p><span>Depósito mensal (B12)</span><strong id="res-deposito">R$ 150,00</strong></p>
+          </div>
+          <div class="res" aria-live="polite">
+            <div class="res-row">
+              <p class="res-label"><span class="sw sw-blue" aria-hidden="true"></span>Guardando e aplicando (B15)</p>
+              <p class="res-value"><strong id="res-aplicando" data-months="15">15</strong> <span id="res-aplicando-un">meses</span></p>
+              <div class="bar"><span class="bar-fill bar-blue" id="bar-aplicando"></span></div>
+            </div>
+            <div class="res-row">
+              <p class="res-label"><span class="sw sw-orange" aria-hidden="true"></span>Guardando sem aplicar (B14)</p>
+              <p class="res-value"><strong id="res-sem" data-months="16">16</strong> <span id="res-sem-un">meses</span></p>
+              <div class="bar"><span class="bar-fill bar-orange" id="bar-sem"></span></div>
+            </div>
+            <p class="res-gain" id="res-ganho">Os juros adiantam a meta em 1 mês (B16).</p>
+            <p class="res-warn" id="res-warn" hidden><svg class="icon" aria-hidden="true"><use href="#mm-alert"></use></svg>Deu 61: a meta não chega em 5 anos. Aumente o depósito ou reveja a meta.</p>
+          </div>
+          <p class="small">Mesma lógica da planilha: o CONT.SE conta os meses de 0 a 60 com saldo abaixo da meta.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Pressa -->
+    <section class="slide" id="pressa" aria-labelledby="t-pressa" data-title="Custo da pressa">
+      <div class="layout layout-split">
+        <div class="card">
+          <p class="step" data-anim>Passo 6</p>
+          <h2 id="t-pressa" data-anim>Quanto custa a pressa?</h2>
+          <p data-anim>E se eu comprar hoje, a prazo? No exemplo, crédito de 5% ao mês por 4 meses, em juros compostos, como na Rodada 3.</p>
+          <dl class="calc">
+            <div data-anim><dt><span class="cell">B17</span>Preço se comprar hoje a prazo</dt><dd><code>=B2*(1+B8)^B9</code><strong data-count="3646.52" data-format="brl">R$ 3.646,52</strong></dd></div>
+            <div data-anim><dt><span class="cell">B18</span>Quanto custa a pressa</dt><dd><code>=B17-B11</code><strong data-count="946.52" data-format="brl">R$ 946,52</strong></dd></div>
+            <div data-anim><dt><span class="cell">B19</span>Pressa em % da meta</dt><dd><code>=B18/B11</code><strong data-count="35.1" data-format="pct1">35,1%</strong></dd></div>
+          </dl>
+        </div>
+        <div class="card card-soft card-bars" data-anim>
+          <h3>Mesma meta, dois caminhos</h3>
+          <div class="hbars">
+            <div class="hbar"><p><span>Esperar e pagar à vista</span><strong>R$ 2.700,00</strong></p><div class="track"><span class="fill fill-calm" style="--w:74.04%"></span></div></div>
+            <div class="hbar"><p><span>Comprar hoje a prazo</span><strong>R$ 3.646,52</strong></p><div class="track"><span class="fill fill-rush" style="--w:100%"></span></div></div>
+          </div>
+          <p class="callout"><svg class="icon" aria-hidden="true"><use href="#mm-alert"></use></svg><span>A pressa custa <strong>R$ 946,52</strong>, ou <strong>35,1% a mais</strong> do que esperar e pagar à vista.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Perguntas -->
+    <section class="slide" id="perguntas" aria-labelledby="t-perguntas" data-title="Perguntas para pensar">
+      <div class="layout layout-wide">
+        <div class="card">
+          <p class="step" data-anim>Passo 7</p>
+          <h2 id="t-perguntas" data-anim>Perguntas para pensar</h2>
+          <p data-anim>Responda com a sua planilha. Toque para ver a resposta do exemplo.</p>
+          <div class="qa">
+            <div class="q" data-anim>
+              <button type="button" class="q-btn" aria-expanded="false" aria-controls="a1"><span class="q-n">1</span><span>Em quantos meses você chega guardando sem aplicar? E aplicando?</span><svg class="icon q-plus" aria-hidden="true"><use href="#mm-plus"></use></svg></button>
+              <div class="a" id="a1" hidden><p><strong>16 e 15 meses.</strong> No mês 15 o saldo aplicado é R$ 2.762,83.</p></div>
+            </div>
+            <div class="q" data-anim>
+              <button type="button" class="q-btn" aria-expanded="false" aria-controls="a2"><span class="q-n">2</span><span>O que encurta mais o prazo: guardar 15% da renda em vez de 10%, ou dobrar a taxa para 2% ao mês?</span><svg class="icon q-plus" aria-hidden="true"><use href="#mm-plus"></use></svg></button>
+              <div class="a" id="a2" hidden><p><strong>Guardar 15%: 11 meses. Taxa de 2%: 14 meses.</strong> Em prazo curto, o hábito de guardar pesa mais que a taxa.</p></div>
+            </div>
+            <div class="q" data-anim>
+              <button type="button" class="q-btn" aria-expanded="false" aria-controls="a3"><span class="q-n">3</span><span>Quanto custa a pressa de comprar hoje a prazo?</span><svg class="icon q-plus" aria-hidden="true"><use href="#mm-plus"></use></svg></button>
+              <div class="a" id="a3" hidden><p><strong>R$ 946,52</strong>, ou 35,1% a mais do que esperar e pagar à vista.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Excel -->
+    <section class="slide" id="excel" aria-labelledby="t-excel" data-title="Mãos na massa">
+      <div class="layout layout-excel">
+        <div class="card">
+          <p class="step" data-anim>Passo 8</p>
+          <h2 id="t-excel" data-anim>Mãos na massa no Excel</h2>
+          <ol class="steps">
+            <li data-anim><span>A dupla constrói a aba <strong>MinhaMeta</strong> uma vez, seguindo o mapa.</span></li>
+            <li data-anim><span>Cada aluno digita os seus dados nas <strong>células amarelas</strong>.</span></li>
+            <li data-anim><span>Cada um anota em quantos meses chega lá, aplicando e sem aplicar.</span></li>
+          </ol>
+          <p class="note" data-anim><svg class="icon" aria-hidden="true"><use href="#mm-lock"></use></svg>Os números são seus e ninguém precisa mostrar. Quem não quiser usar os próprios dados usa os do exemplo.</p>
+        </div>
+        <div class="card card-soft">
+          <h3 data-anim>Fórmulas-chave</h3>
+          <dl class="keyf">
+            <div data-anim><dt><span class="cell">B14</span>Meses sem aplicar</dt><dd><code>=CONT.SE(C21:C81;"&lt;"&amp;B11)</code></dd></div>
+            <div data-anim><dt><span class="cell">B15</span>Meses aplicando</dt><dd><code>=CONT.SE(B21:B81;"&lt;"&amp;B11)</code></dd></div>
+            <div data-anim><dt><span class="cell">B16</span>Meses ganhos com os juros</dt><dd><code>=B14-B15</code></dd></div>
+          </dl>
+          <p class="tip" data-anim><svg class="icon" aria-hidden="true"><use href="#mm-bulb"></use></svg><span>O CONT.SE conta os meses em que o saldo ainda está abaixo da meta. Esse número é o mês em que a meta é atingida.</span></p>
+          <p class="warn" data-anim><svg class="icon" aria-hidden="true"><use href="#mm-alert"></use></svg><span><strong>Deu 61?</strong> A meta não é atingida em 5 anos: aumente o depósito ou reveja a meta.</span></p>
+          <p class="small" data-anim>Confira: <code>$</code> em <code>$B$7</code> e <code>$B$12</code> antes de preencher para baixo, e o mês começa em 0, não em 1.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Fechamento -->
+    <section class="slide" id="fechamento" aria-labelledby="t-fim" data-title="Fechamento">
+      <div class="layout layout-split">
+        <div class="card">
+          <p class="step" data-anim>Para fechar</p>
+          <h2 id="t-fim" data-anim>Chegou lá? Conte para a turma</h2>
+          <p data-anim>Dois ou três voluntários contam a meta e o prazo.</p>
+          <blockquote class="frame" data-anim>Minha meta é <span class="blank">&nbsp;</span>. Aplicando, chego lá em <span class="blank short">&nbsp;</span> meses. Sem aplicar, em <span class="blank short">&nbsp;</span>.</blockquote>
+          <p class="callout" data-anim><svg class="icon" aria-hidden="true"><use href="#mm-bell"></use></svg><span>Em prazo curto, o hábito de guardar pesa mais que a taxa.</span></p>
+          <a class="btn" href="index.html" data-anim><svg class="icon" aria-hidden="true"><use href="#mm-home"></use></svg>Voltar à central da aula</a>
+        </div>
+        <svg class="art art-tree" viewBox="0 0 260 280" role="img" aria-label="Árvore crescendo com moedas nos galhos">
+          <circle cx="130" cy="150" r="128" fill="#fffbf3" opacity=".8"/>
+          <ellipse cx="130" cy="262" rx="100" ry="12" fill="#3f7a52" opacity=".35"/>
+          <path class="grow trunk" d="M130 262V150" pathLength="1"/>
+          <path class="grow br" d="M130 200 82 160M130 180l50-42M130 150 96 104M130 150l38-56M130 150v-54" pathLength="1"/>
+          <g class="leaves" fill="#8fd1b3" stroke="#2f6b55" stroke-width="2">
+            <circle cx="82" cy="152" r="22"/><circle cx="182" cy="132" r="24"/><circle cx="94" cy="98" r="22"/><circle cx="170" cy="88" r="22"/><circle cx="130" cy="78" r="26"/>
+          </g>
+          <g class="coins" fill="#e9b949" stroke="#7a5512" stroke-width="2.5">
+            <circle class="c1" cx="74" cy="176" r="10"/><circle class="c2" cx="196" cy="152" r="10"/><circle class="c3" cx="108" cy="116" r="10"/><circle class="c4" cx="158" cy="108" r="10"/><circle class="c5" cx="130" cy="58" r="10"/><circle class="c6" cx="62" cy="134" r="10"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <nav class="controls" aria-label="Navegação da missão">
+    <button type="button" class="nav-btn" id="prev" aria-label="Etapa anterior"><svg class="icon" aria-hidden="true"><use href="#mm-prev"></use></svg><span>Anterior</span></button>
+    <div class="progress">
+      <svg class="trailbar" id="trailbar" viewBox="0 0 600 34" aria-hidden="true">
+        <path class="tb-bg" d="M8 30C60 6 110 40 160 22S260 8 310 26 410 40 460 18 560 14 592 22"/>
+        <path class="tb-fg" id="tb-fg" d="M8 30C60 6 110 40 160 22S260 8 310 26 410 40 460 18 560 14 592 22" pathLength="1"/>
+      </svg>
+      <p class="counter" id="counter" aria-live="polite">1 / 11</p>
+    </div>
+    <button type="button" class="nav-btn nav-next" id="next" aria-label="Próxima etapa"><span>Próximo</span><svg class="icon" aria-hidden="true"><use href="#mm-next"></use></svg></button>
+  </nav>
+</body>
+</html>
