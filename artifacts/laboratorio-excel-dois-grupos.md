@@ -4,56 +4,54 @@
 
 ### A ideia em três frases
 
-A turma se divide em dois grupos, e cada grupo constrói no Excel metade de um simulador de tesouraria. Dentro do grupo, duplas ou trios trabalham por computador, e o grupo elege uma "planilha oficial". Depois os grupos trocam de computador e auditam a planilha um do outro.
-
-Em 25/11 a turma viu o conteúdo em parte. Quem não viu o cenário abre o slide dele em `slides.html` e lê o enunciado.
+A turma se divide em dois grupos, e cada grupo constrói no Excel metade de um simulador de tesouraria com as rodadas da aula anterior. Dentro do grupo, duplas ou trios trabalham por computador, e o grupo elege uma "planilha oficial". Depois os grupos trocam de lugar e auditam a planilha um do outro.
 
 ### Os dois grupos
 
-| Grupo | Nome | Rodadas | Slide |
+| Grupo | Nome | Rodadas | Slides |
 |---|---|---|---|
-| A | Tesouraria que paga | 1 (contas a pagar, desconto em cascata); 3 (faltou caixa: juros simples x compostos) | 5 e 8 |
-| B | Tesouraria que recebe e aplica | 2 (contas a receber: antecipar cartão ou PIX); 4 (sobrou caixa: CDB e IR) | 6 e 9 |
+| A | Tesouraria que paga | 1 (desconto em cascata) e 3 (faltou caixa: juros simples x compostos) | 5 e 8 |
+| B | Tesouraria que recebe e aplica | 2 (antecipar cartão ou PIX) e 4 (sobrou caixa: CDB e IR) | 6 e 9 |
 
 ### Roteiro
 
-| Etapa | Minutos | O que acontece |
+| Etapa | Min | O que acontece |
 |---|---|---|
-| 1. Abertura | 15 | No projetor: célula de entrada, fórmula, formato de porcentagem e regra de ouro. Aquecimento: R$ 100,00 sobe 20% e cai 20% (`=B1*(1+B2)*(1-B2)` dá R$ 96,00). |
-| 2. Construção | 50 | Cada grupo monta duas abas (uma por rodada) até bater com o gabarito. |
-| 3. Auditoria cruzada | 30 | Os grupos trocam de computador. Quem audita muda SÓ as células amarelas para responder dois desafios. Se não recalcula, quem construiu corrige na hora. |
-| 4. Painel de decisão | 20 | Aba "Painel", uma linha por rodada. Colunas: Decisão, Entrada ou saída, Valor, Mês, Justificativa. |
+| 1. Abertura | 15 | 5 min no slide 3 (porcentagem, juros simples e compostos) e leitura do enunciado das quatro rodadas, sem apertar R. 10 min no Excel, no projetor: célula de entrada, fórmula, formato de porcentagem e regra de ouro, com o aquecimento "R$ 100,00 sobe 20% e cai 20%" (`=B1*(1+B2)*(1-B2)` dá R$ 96,00). |
+| 2. Construção | 50 | Mostre o mapa de cada aba (Parte 2) só com Célula, Conteúdo e Gabarito, sem a coluna Fórmula. Cada dupla escreve as fórmulas até bater com o gabarito. Dupla travada há mais de 5 minutos: dite a fórmula. No fim, confira a planilha oficial de cada grupo e dê os pontos. |
+| 3. Auditoria cruzada | 30 | Os grupos trocam de lugar, com os arquivos abertos. Cada dupla audita a planilha que encontrou: (1) Fórmulas > Mostrar Fórmulas, para achar dado digitado dentro de fórmula; (2) muda SÓ as células amarelas para responder os dois desafios e anota no papel; (3) volta as células amarelas ao valor original. Os grupos retornam e têm 5 minutos para corrigir o que foi apontado. |
+| 4. Painel de decisão | 20 | Aba Painel, uma linha por movimento das duas rodadas do próprio grupo: Decisão, Entrada ou saída, Valor, Mês, Justificativa. O Valor é uma referência à célula da rodada, nunca digitado. |
 | 5. Fechamento | 20 | Cada grupo tem 1 minuto para responder "Qual decisão preservou mais caixa?". Soma dos pontos. Cada aluno cita uma fórmula aprendida. |
 
-Total: 135 minutos de trabalho. O resto: intervalo e acesso.
+Sugestão de horários, se a aula for das 19h às 22h: 19:00 chegada e login; 19:15 abertura; 19:30 construção; 20:20 intervalo; 20:35 auditoria; 21:05 painel; 21:25 fechamento; 21:45 salvar arquivos e folga.
 
 ### Regra de ouro
 
-Escreva na lousa: "Número só entra em célula de entrada (pintada de amarelo). Fórmula só aponta para célula, nunca tem número digitado dentro."
+Escreva na lousa: "Dado do problema (valor, taxa, prazo, desconto, IR) só entra em célula de entrada, pintada de amarelo. A fórmula aponta para essas células e nunca repete um desses dados."
 
-A auditoria testa exatamente isso.
+O 1 de `(1-B2)` e o 2 de `ARRED(...;2)` podem ficar na fórmula. A auditoria testa exatamente essa regra.
 
-### Pontuação
+### Pontuação (placar na lousa; só a planilha oficial pontua)
 
 - +10 por rodada cujo resultado bate com o gabarito.
 - +5 por desafio respondido corretamente pelos auditores.
-- +5 para quem construiu, se a planilha sobreviveu à auditoria sem correções.
+- +5 por rodada que passar na auditoria sem correção.
 
 ### Antes de começar
 
-- Abra `slides.html` no projetor.
+- Abra `slides.html` no projetor. Para os alunos reverem: https://profmv.github.io/senac-uc14-tesouraria-black-friday/slides.html (a tecla R mostra o gabarito: só para conferir).
 - Escreva a regra de ouro na lousa.
-- Divida a turma nos grupos A e B.
+- Divida a turma em dois grupos com o mesmo número de computadores. Número ímpar de alunos: forme um trio.
 
 ### Se algo der errado
 
-- Poucos computadores: trios e uma "planilha oficial" por grupo.
-- Sem Excel: Google Planilhas ou LibreOffice Calc, com as mesmas fórmulas.
+- Poucos computadores: trios e uma planilha oficial por grupo.
+- Sem Excel: Planilhas Google ou LibreOffice Calc, com as mesmas fórmulas.
 - Pouco tempo: corte o Painel, nunca a auditoria.
 
 ## Parte 2 - Cola para consultar durante a aula
 
-Coluna A: rótulos. Coluna B: valores. Entradas (amarelas) primeiro, resultados abaixo. Separador de argumentos: `;`.
+Coluna A: rótulos. Coluna B: valores. Entradas (amarelas) primeiro, resultados abaixo. Separador de argumentos: `;`. Nomes das abas: Rodada1 e Rodada3 (Grupo A), Rodada2 e Rodada4 (Grupo B), mais a aba Painel. A coluna Fórmula fica só com o professor. Arquivos: GrupoA_Oficial.xlsx e GrupoB_Oficial.xlsx.
 
 ### Rodada 1 (Grupo A): contas a pagar, desconto em cascata
 
@@ -80,11 +78,11 @@ Coluna A: rótulos. Coluna B: valores. Entradas (amarelas) primeiro, resultados 
 | B6 | Total em juros compostos | `=B1*(1+B2)^B3` | R$ 12.155,06 |
 | B7 | Diferença | `=B6-B5` | R$ 155,06 |
 
-Extra: tabela mês a mês de 0 a 12, a partir da linha 10.
+Extra para dupla rápida: tabela mês a mês de 0 a 12, a partir da linha 10.
 
 - A10: mês (0 a 12).
-- B10: `=$B$1*(1+$B$2*A10)`, preenchida para baixo.
-- C10: `=$B$1*(1+$B$2)^A10`, preenchida para baixo.
+- B10: `=$B$1*(1+$B$2*A10)`, preenchida para baixo (simples).
+- C10: `=$B$1*(1+$B$2)^A10`, preenchida para baixo (compostos).
 - Gráfico de linhas com as duas curvas.
 
 ### Rodada 2 (Grupo B): contas a receber, antecipar cartão ou PIX
@@ -119,25 +117,37 @@ Nota: o enunciado cobra juros simples sobre o total, por 3 meses.
 
 Nota: o IR incide só sobre o ganho, nunca sobre o capital inteiro.
 
+Extra para dupla rápida: tabela mês a mês de 0 a 12, a partir da linha 13.
+
+- A13: mês (0 a 12).
+- B13: `=$B$1*(1+$B$2)^A13`, preenchida para baixo (CDB, bruto).
+- C13: `=$B$1`, preenchida para baixo (conta corrente, 0%).
+- Gráfico de linhas com as duas curvas.
+
 ### Desafios da auditoria
 
-| Quem audita | Planilha | Desafio | Resposta |
+| Quem audita | Aba | Desafio | Resposta |
 |---|---|---|---|
-| Grupo B | Rodada 1 | Qual segundo desconto do Fornecedor A empata com o Fornecedor B? | Cerca de 10,6% (por tentativa em B3, ou Dados > Teste de Hipóteses > Atingir Meta) |
-| Grupo B | Rodada 3 | E no rotativo: 12% ao mês por 6 meses, em juros compostos? | R$ 19.738,23 |
-| Grupo A | Rodada 2 | Com qual desconto no PIX as duas opções empatam? | 7,5% |
-| Grupo A | Rodada 4 | E se o dinheiro ficar 5 meses? | Ganho bruto R$ 2.040,40; IR R$ 459,09; ganho líquido R$ 1.581,31 |
+| Grupo B | Rodada1 | Qual segundo desconto do Fornecedor A empata com o Fornecedor B? | Cerca de 10,6% (exato: 10,59%). Por tentativa em B3, com 2 casas decimais: 10,50% ainda dá Fornecedor B; 10,60% já dá Fornecedor A. |
+| Grupo B | Rodada3 | E no rotativo: 12% ao mês por 6 meses, em juros compostos? | R$ 19.738,23 |
+| Grupo A | Rodada2 | Com qual desconto no PIX as duas opções empatam? | 7,5% (B10 mostra R$ 0,00; no empate, o texto de B9 não importa) |
+| Grupo A | Rodada4 | E se o dinheiro ficar 5 meses? | Ganho bruto R$ 2.040,40; IR R$ 459,09; ganho líquido R$ 1.581,31 |
+
+Atalho para o primeiro desafio, só no Excel: Dados > Teste de Hipóteses > Atingir Meta. Definir célula: B6. Para valor: 15200. Alternando célula: B3.
 
 ### Painel de decisão
 
-Fluxo: Decisão -> entrada ou saída -> data -> efeito no saldo -> justificativa.
+Fluxo: decisão -> entrada ou saída -> data -> efeito no saldo de cada cenário -> justificativa.
 
-| Rodada | Decisão | Entrada ou saída | Valor | Mês |
-|---|---|---|---|---|
-| 1 | Comprar do Fornecedor B | Saída | R$ 15.200,00 | 0 |
-| 2 | Vender no PIX | Entrada | R$ 28.200,00 | 0 |
-| 3 | Pagar ao fornecedor em juros simples | Saída | R$ 12.000,00 | 4 |
-| 4 | Aplicar no CDB | Entrada (resgate) | R$ 40.939,33 | 3 |
+Para o Valor: digite `=`, clique na aba da rodada, clique na célula e tecle Enter.
+
+| Rodada | Decisão | Entrada ou saída | Valor | Mês | Fórmula do Valor |
+|---|---|---|---|---|---|
+| 1 | Comprar do Fornecedor B | Saída | R$ 15.200,00 | 0 | `=Rodada1!B7` |
+| 2 | Vender no PIX | Entrada | R$ 28.200,00 | 0 | `=Rodada2!B8` |
+| 3 | Pagar ao fornecedor em juros simples | Saída | R$ 12.000,00 | 4 | `=Rodada3!B5` |
+| 4 | Aplicar no CDB | Saída (aplicação) | R$ 40.000,00 | 0 | `=Rodada4!B1` |
+| 4 | Resgatar o CDB após o IR | Entrada (resgate) | R$ 40.939,33 | 3 | `=Rodada4!B10` |
 
 As quatro rodadas são cenários independentes. Não some tudo em um único saldo.
 
@@ -145,6 +155,7 @@ As quatro rodadas são cenários independentes. Não some tudo em um único sald
 
 - Digitar 15 em vez de 15% (ou 0,15).
 - Somar 15% + 10% em vez de aplicar um desconto após o outro.
-- Digitar um número dentro da fórmula.
+- Digitar um dado do problema dentro da fórmula.
 - Esquecer o `$` antes de preencher para baixo.
 - Aplicar o IR sobre o valor total.
+- Formato de porcentagem sem casas decimais: 23,5% aparece como 24%. Use Página Inicial > Aumentar Casas Decimais.
