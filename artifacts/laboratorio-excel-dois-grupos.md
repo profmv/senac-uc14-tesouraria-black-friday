@@ -157,7 +157,7 @@ As quatro rodadas são cenários independentes. Não some tudo em um único sald
 
 Pergunta da missão: "Em quantos meses eu chego na minha meta?" A aba MinhaMeta junta o que as quatro rodadas ensinaram: desconto (Rodada 1), pagar à vista (Rodada 2), custo do crédito em juros compostos (Rodada 3) e dinheiro aplicado (Rodada 4).
 
-Os valores abaixo são um exemplo. Cada aluno troca as células amarelas pelos seus dados.
+Os valores abaixo são um exemplo. Cada aluno troca as células amarelas pelos seus dados. Para apresentar a missão aos alunos, projete `minha-meta.html` (cartão "Minha Meta" na página inicial do site).
 
 | Célula | Conteúdo | Fórmula | Exemplo |
 |---|---|---|---|
