@@ -19,7 +19,7 @@ body{background:#cfe9de;color:var(--ink);font-family:var(--body);line-height:1.4
 .icon{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
 :focus-visible{outline:3px solid var(--green);outline-offset:3px;box-shadow:0 0 0 6px var(--paper-solid);border-radius:10px}
 h1,h2,h3,p{margin:0}
-code{font-family:var(--mono);font-size:.86em;background:#eef6f1;color:#173a2c;border:1px solid #23493a22;border-radius:6px;padding:.08em .4em;white-space:nowrap}
+code{font-family:var(--mono);font-size:.86em;background:#eef6f1;color:#173a2c;border:1px solid #23493a22;border-radius:6px;padding:.08em .4em;white-space:nowrap;font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0}
 
 /* Fundo: uma camada por etapa, com Ken Burns lento e troca suave. */
 .backdrop{position:fixed;inset:0;overflow:hidden;z-index:0;background:#cfe9de}
@@ -47,9 +47,11 @@ code{font-family:var(--mono);font-size:.86em;background:#eef6f1;color:#173a2c;bo
 /* Palco */
 .stage{position:fixed;top:var(--top);bottom:var(--bottom);left:0;right:0;z-index:4}
 .slide{position:absolute;inset:0;display:grid;place-items:center;padding:.6rem max(16px,2.4vw);opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s}
+.slide:focus,.slide:focus-visible{outline:none;box-shadow:none}
 .slide.is-active{opacity:1;visibility:visible;transition:opacity .7s ease .15s,visibility 0s}
 .layout{width:min(1280px,100%);max-height:100%;display:grid;gap:1.1rem;align-items:center}
-.layout-cover{grid-template-columns:1.25fr .75fr;width:min(1240px,100%)}
+.layout-cover{grid-template-columns:minmax(0,1fr) minmax(0,660px);width:min(1240px,100%)}
+.layout-cover .card-cover{grid-column:2;position:relative;padding-top:2.2rem}
 .layout-split{grid-template-columns:1.05fr 1fr}
 .layout-split-wide{grid-template-columns:.85fr 1.15fr}
 .layout-wide{grid-template-columns:1fr;width:min(1120px,100%)}
@@ -81,7 +83,7 @@ h3{font-size:1.02rem;font-weight:800;color:var(--ink)}
 
 /* Arte em SVG */
 .art{width:100%;height:auto;max-height:100%;overflow:visible}
-.art-boat{max-width:420px;justify-self:center;filter:drop-shadow(0 14px 22px #4f3f7340)}
+.art-boat{position:absolute;width:11.5rem;top:-6.2rem;right:-.6rem;filter:drop-shadow(0 10px 16px #4f3f7340);pointer-events:none}
 .boat{transform-origin:160px 210px;animation:bob 5s ease-in-out infinite}
 .balloon.b1{animation:float 7s ease-in-out infinite}
 .balloon.b2{animation:float 6s ease-in-out -2s infinite}
@@ -163,8 +165,9 @@ h3{font-size:1.02rem;font-weight:800;color:var(--ink)}
 .chart .axis{stroke:#5b6360;stroke-width:1}
 .chart text{font-family:var(--body);font-size:14px;fill:#26302a}
 .chart .lbl{font-weight:700;font-size:15px}
-.chart .series{fill:none;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
-.chart .goal-line-svg{stroke:var(--goal);stroke-width:2;stroke-dasharray:7 6;vector-effect:non-scaling-stroke}
+.chart.compact text{font-size:15px}.chart.compact .lbl{font-size:15px}
+.chart .series{fill:none;stroke-width:2;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:1}
+.chart .goal-line-svg{stroke:var(--goal);stroke-width:2;stroke-dasharray:7 6}
 .is-active .chart .series{stroke-dashoffset:0;transition:stroke-dashoffset 2.2s cubic-bezier(.4,.1,.2,1) .7s}
 .chart .mk{opacity:0;transition:opacity .5s}
 .is-active .chart .mk{opacity:1;transition-delay:2.8s}
@@ -244,8 +247,8 @@ h3{font-size:1.02rem;font-weight:800;color:var(--ink)}
 .nav-btn .icon{width:1.25em;height:1.25em;stroke-width:2.6}
 .progress{flex:1;display:flex;align-items:center;gap:.8rem;min-width:0;background:var(--paper);border-radius:999px;padding:.25rem .9rem;box-shadow:0 4px 18px #23493a1f;backdrop-filter:blur(10px)}
 .trailbar{flex:1;height:34px;min-width:0}
-.tb-bg{fill:none;stroke:#23493a26;stroke-width:6;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.tb-fg{fill:none;stroke:#c4566c;stroke-width:6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke;transition:stroke-dashoffset .9s cubic-bezier(.4,.1,.2,1)}
+.tb-bg{fill:none;stroke:#23493a26;stroke-width:6;stroke-linecap:round}
+.tb-fg{fill:none;stroke:#c4566c;stroke-width:6;stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:1;transition:stroke-dashoffset .9s cubic-bezier(.4,.1,.2,1)}
 .counter{font:700 .95rem var(--mono);color:var(--ink);white-space:nowrap}
 
 /* Telas menores e celulares */
@@ -262,7 +265,8 @@ h3{font-size:1.02rem;font-weight:800;color:var(--ink)}
   h1{font-size:3.3rem}
   h2{font-size:1.9rem}
   .lead{font-size:1.06rem}
-  .art-boat{max-width:240px;order:-1;margin-bottom:-.6rem}
+  .layout-cover .card-cover{grid-column:1;padding-top:2.6rem;margin-top:4.6rem}
+  .art-boat{width:9rem;top:-5.4rem;right:.2rem}
   .art-piggy{display:none}
   .art-tree{max-width:170px}
   .art-path{display:none}
@@ -274,7 +278,7 @@ h3{font-size:1.02rem;font-weight:800;color:var(--ink)}
   .stat .small{grid-column:1/-1}
   .rounds{grid-template-columns:1fr}
   .sim{grid-template-columns:1fr 1fr;gap:.45rem}
-  .field{font-size:.76rem;padding:.4em .55em .3em}
+  .field{font-size:.78rem;padding:.4em .55em .3em;grid-template-columns:1fr}
   .field output{font-size:.85rem}
   .res-value strong{font-size:2.1rem}
   .chart{max-height:none}

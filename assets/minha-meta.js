@@ -137,12 +137,19 @@
   }));
 
   /* Gráfico mês a mês em SVG: um eixo, três linhas, marcas nos meses 15 e 16. */
+  let chartCompact = null;
   function drawChart() {
     const svg = document.querySelector('#chart');
+    const compact = window.innerWidth < 600;
+    if (compact === chartCompact) return;
+    chartCompact = compact;
+    svg.classList.toggle('compact', compact);
+    svg.querySelectorAll(':scope > :not(desc)').forEach(el => el.remove());
     const NS = 'http://www.w3.org/2000/svg';
     const data = plan(example);
     const months = 20;
-    const box = {l: 74, r: 22, t: 18, b: 44, w: 640, h: 340};
+    const box = compact ? {l: 62, r: 14, t: 16, b: 40, w: 400, h: 300} : {l: 74, r: 22, t: 18, b: 44, w: 640, h: 340};
+    svg.setAttribute('viewBox', `0 0 ${box.w} ${box.h}`);
     const yMax = 4000;
     const x = m => box.l + (m / months) * (box.w - box.l - box.r);
     const y = v => box.h - box.b - (v / yMax) * (box.h - box.t - box.b);
@@ -175,6 +182,26 @@
     add('circle', {class: 'mk', cx: x(m16), cy: y(data.plain[m16]), r: 6, fill: '#f47230', stroke: '#fff', 'stroke-width': 2});
     add('text', {class: 'mk lbl', x: x(m15) - 10, y: y(data.invested[m15]) - 34, 'text-anchor': 'end'}, `Mês ${m15}: ${brl(data.invested[m15])}`);
     add('text', {class: 'mk lbl', x: x(m16) + 10, y: y(data.plain[m16]) + 28}, `Mês ${m16}`);
+    /* Mantém as linhas com 2 px na tela, qualquer que seja a escala do SVG. */
+    const scale = box.w / (svg.clientWidth || box.w);
+    svg.querySelectorAll('.series, .goal-line-svg').forEach(el => el.setAttribute('stroke-width', (2 * scale).toFixed(2)));
+  }
+
+  /* Caminho sinuoso da barra de progresso, refeito na largura real. */
+  function drawTrail() {
+    const svg = document.querySelector('#trailbar');
+    const width = Math.max(60, Math.round(svg.getBoundingClientRect().width));
+    const height = 34;
+    const waves = Math.max(2, Math.round(width / 170));
+    const step = (width - 12) / waves;
+    let d = `M6 ${height / 2}`;
+    for (let i = 0; i < waves; i += 1) {
+      const x0 = 6 + i * step;
+      const dir = i % 2 ? 1 : -1;
+      d += ` C${(x0 + step / 3).toFixed(1)} ${height / 2 + dir * 11} ${(x0 + 2 * step / 3).toFixed(1)} ${height / 2 + dir * 11} ${(x0 + step).toFixed(1)} ${height / 2}`;
+    }
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    svg.querySelectorAll('path').forEach(path => path.setAttribute('d', d));
   }
 
   /* Simulador ligado aos controles deslizantes. */
@@ -328,6 +355,8 @@
   }
 
   drawChart();
+  drawTrail();
+  window.addEventListener('resize', () => { drawChart(); drawTrail(); });
   simulate();
   particles();
   show(fromHash());

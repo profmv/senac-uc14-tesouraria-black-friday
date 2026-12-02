@@ -10,7 +10,7 @@ from bs4 import BeautifulSoup
 import html5lib
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ["index.html", "slides.html", "guia-professor.html", "plano-de-aula.html"]
+PAGES = ["index.html", "slides.html", "guia-professor.html", "plano-de-aula.html", "minha-meta.html"]
 
 
 def br(value):
