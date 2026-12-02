@@ -251,6 +251,70 @@ h3{font-size:1.02rem;font-weight:800;color:var(--ink)}
 .tb-fg{fill:none;stroke:#c4566c;stroke-width:6;stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:1;transition:stroke-dashoffset .9s cubic-bezier(.4,.1,.2,1)}
 .counter{font:700 .95rem var(--mono);color:var(--ink);white-space:nowrap}
 
+/* Projetor e telas largas: o cartão ocupa o palco e a escala de texto cresce com a janela.
+   Em 1366x768 o texto corrido fica em 18px ou mais, tabelas e fórmulas em 16px ou mais, legendas em 14px ou mais. */
+@media (min-width:821px){
+  :root{font-size:clamp(18px,calc(.5vw + 1.3vh + 1.6px),30px)}
+  .slide{display:grid;place-items:stretch;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:auto;padding:.5rem max(16px,2.4vw)}
+  .layout{margin:auto;max-height:none;width:min(92vw,1600px);gap:clamp(14px,1.1rem,28px)}
+  .layout-cover{grid-template-columns:minmax(0,1fr) minmax(0,40rem);width:min(92vw,1600px)}
+  .layout-wide,.layout-sim{width:min(92vw,1600px)}
+  .layout-chart{grid-template-columns:1fr 1fr}
+  .layout-sim{grid-template-columns:1.1fr .9fr}
+  .card{gap:.65rem;padding:clamp(16px,1.3rem,36px) clamp(18px,1.5rem,40px)}
+  .kicker,.step{font-size:.8rem}
+  h2{font-size:2.5rem;text-wrap:balance}
+  h3{font-size:1.1rem}
+  .lead{font-size:1.25rem}
+  .hint{font-size:1rem}
+  .small{font-size:.86rem}
+  .note,.tip,.warn,.rule{font-size:1rem;padding:.55em .85em}
+  .cell{font-size:.9rem}
+  code,.keyf code{font-size:.9rem}
+  .small code{font-size:.9rem}
+  .art-path{height:clamp(110px,22vh,300px);width:100%;margin:0}
+  .rounds{font-size:1rem;gap:.8rem}
+  .chip{font-size:1.02rem}
+  .goal-line{font-size:1.2rem}
+  .checklist{font-size:1.12rem}
+  .sheet{font-size:1.06rem}
+  .sheet thead th{font-size:.9rem}
+  .sheet caption{font-size:1.02rem}
+  .sheet th,.sheet td{padding:.32em .75em}
+  .stat h3{font-size:1rem}
+  .big{font-size:2.8rem}
+  .formulas div,.keyf div{display:grid;grid-template-columns:8.2em minmax(0,1fr);align-items:center;gap:.2em .8em;padding:.45em .75em}
+  .keyf div{grid-template-columns:1fr}
+  .formulas dt,.calc dt,.keyf dt{font-size:1rem}
+  .formulas dd{margin:0}
+  .chart-title{font-size:1.1rem}
+  .legend{font-size:1rem}
+  .chart{max-height:46vh}
+  .chart text{font-size:18px}
+  .chart .lbl{font-size:18px}
+  .chart-note{font-size:1rem}
+  .field{font-size:.98rem;padding:.45em .75em .35em}
+  .field output{font-size:1rem}
+  .btn-ghost,.btn{font-size:1rem}
+  .res-goal{font-size:1.12rem}
+  .res-mini p{font-size:.9rem}
+  .res-mini strong{font-size:1.1rem}
+  .res-label{font-size:1rem}
+  .res-value{font-size:1rem}
+  .res-value strong{font-size:2.8rem}
+  .res-gain{font-size:1rem}
+  .res-warn{font-size:1rem}
+  .calc strong{font-size:2.1rem}
+  .hbar p{font-size:1.05rem}
+  .callout{font-size:1.12rem}
+  .q-btn{font-size:1.14rem}
+  .a{font-size:1.1rem}
+  .steps{font-size:1.1rem}
+  .frame{font-size:1.38rem}
+  .art-piggy{max-width:min(260px,32vh)}
+  .art-tree{max-width:min(380px,50vh)}
+}
+
 /* Telas menores e celulares */
 @media (max-width:1000px){
   .rounds{grid-template-columns:1fr 1fr}

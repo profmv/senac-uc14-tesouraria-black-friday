@@ -58,7 +58,9 @@
   }
 
   /* Navegação entre as etapas. */
-  function show(index) {
+  /* mode: 'push' para navegação do usuário (o botão Voltar do navegador volta uma etapa),
+     'replace' na carga inicial e 'none' quando a etapa vem do próprio histórico. */
+  function show(index, mode = 'push') {
     const next = Math.max(0, Math.min(slides.length - 1, index));
     if (next === current) return;
     const previous = current;
@@ -86,12 +88,16 @@
     nextBtn.disabled = current === slides.length - 1;
     trail.style.strokeDashoffset = String(1 - current / (slides.length - 1));
     const hash = '#' + slide.id;
-    if (location.hash !== hash) history.replaceState(null, '', hash);
+    if (location.hash !== hash && mode !== 'none') {
+      if (mode === 'replace' || previous === -1) history.replaceState(null, '', hash);
+      else history.pushState(null, '', hash);
+    }
     document.title = `${slide.dataset.title} | Minha Meta`;
   }
   slides.forEach(slide => slide.querySelectorAll('[data-anim]').forEach((el, i) => el.style.setProperty('--i', i)));
   const fromHash = () => Math.max(0, slides.findIndex(slide => '#' + slide.id === location.hash));
-  window.addEventListener('hashchange', () => show(fromHash()));
+  window.addEventListener('popstate', () => show(fromHash(), 'none'));
+  window.addEventListener('hashchange', () => show(fromHash(), 'none'));
   prevBtn.addEventListener('click', () => show(current - 1));
   nextBtn.addEventListener('click', () => show(current + 1));
   document.addEventListener('keydown', event => {
@@ -148,7 +154,7 @@
     const NS = 'http://www.w3.org/2000/svg';
     const data = plan(example);
     const months = 20;
-    const box = compact ? {l: 62, r: 14, t: 16, b: 40, w: 400, h: 300} : {l: 74, r: 22, t: 18, b: 44, w: 640, h: 340};
+    const box = compact ? {l: 62, r: 14, t: 16, b: 40, w: 400, h: 300} : {l: 94, r: 22, t: 20, b: 50, w: 640, h: 340};
     svg.setAttribute('viewBox', `0 0 ${box.w} ${box.h}`);
     const yMax = 4000;
     const x = m => box.l + (m / months) * (box.w - box.l - box.r);
@@ -166,7 +172,7 @@
     }
     for (let m = 0; m <= months; m += 5) {
       add('line', {class: 'axis', x1: x(m), x2: x(m), y1: box.h - box.b, y2: box.h - box.b + 6});
-      add('text', {x: x(m), y: box.h - box.b + 24, 'text-anchor': 'middle'}, String(m));
+      add('text', {x: x(m), y: box.h - box.b + (compact ? 24 : 26), 'text-anchor': 'middle'}, String(m));
     }
     add('text', {x: box.w - box.r, y: box.h - 4, 'text-anchor': 'end'}, 'mês');
     add('line', {class: 'goal-line-svg', x1: box.l, x2: box.w - box.r, y1: y(data.goal), y2: y(data.goal)});
@@ -238,6 +244,8 @@
     const gain = result.monthsPlain - result.monthsInvesting;
     const notReached = result.monthsInvesting === 61 || result.monthsPlain === 61;
     document.querySelector('#res-warn').hidden = !notReached;
+    /* Sem chegar à meta, só o aviso do 61 aparece. */
+    document.querySelector('#res-ganho').hidden = notReached;
     document.querySelector('#res-ganho').textContent = result.monthsPlain === 0
       ? 'O que você já guardou cobre a meta: dá para pagar à vista hoje.'
       : gain > 0 ? `Os juros adiantam a meta em ${gain} ${months(gain)} (B16).` : 'Com esses números, os juros não adiantam a meta (B16 = 0).';
@@ -359,5 +367,5 @@
   window.addEventListener('resize', () => { drawChart(); drawTrail(); });
   simulate();
   particles();
-  show(fromHash());
+  show(fromHash(), 'replace');
 })();
