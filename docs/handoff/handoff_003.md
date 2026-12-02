@@ -1,10 +1,10 @@
 # Excel lab handoff (Duelo de Tesourarias)
 
 Criado: 2026-12-02 21:07
-Atualizado: 2026-12-02 21:09
+Atualizado: 2026-12-02 21:15
 
 ```json
-{"branch":"claude/vigilant-brahmagupta-ipkdll","head":"one commit after dc3c9b7; sha not captured, run git rev-parse --short HEAD","status":"interrupted","previous":"docs/handoff/handoff_002.md","deliverable":"artifacts/laboratorio-excel-dois-grupos.md"}
+{"branch":"claude/vigilant-brahmagupta-ipkdll","head":"28a200f plus this handoff update","status":"done","previous":"docs/handoff/handoff_002.md","deliverable":"artifacts/laboratorio-excel-dois-grupos.md"}
 ```
 
 ## Objective and definition of done
@@ -19,20 +19,21 @@ Done means: the guide exists in artifacts, its numbers match the published lesso
 - Opus review of version 1 returned "apto_com_ajustes", confidence "alta": 9 findings "importante", 4 "menor", 0 "bloqueante". It recomputed every value and cell reference and reported that all match slides.html and guia-professor.html.
 - Version 1 and the first handoff were committed and pushed (`git push -u origin claude/vigilant-brahmagupta-ipkdll` created the remote branch).
 - README.md line 5 gives the published URL https://profmv.github.io/senac-uc14-tesouraria-black-friday/ and assets/slides.js line 53 binds key R to reveal the answer (checked with grep).
+- Version 2 of the guide, resumed session: no BOM; Part 1 has 621 whitespace-separated tokens (about 3 minutes of reading, not trimmed); all 24 values recomputed again with Python decimal and matching, including the 10,50% / 10,60% trial values (15215.00 / 15198.00).
+- Version 2 and this handoff were committed as 28a200f and pushed; local and origin branch heads matched after `git fetch`.
+- `python3 artifacts/verify_lesson.py` exited 0 after `pip install html5lib` (the module is missing in a fresh container).
 
 ## NAO PROVADO
 
-- Version 2 of the guide (written after the review) was not re-verified: no token count for Part 1, no BOM check, no re-read.
 - The formulas were not executed in a real Excel or LibreOffice instance.
 - Excel sheet references such as `=Rodada1!B7` were not tested. Tabs were named Rodada1..Rodada4 instead of the reviewer's R1..R4 because R1 looks like a cell reference and would need quotes.
 - The 19:00 to 22:00 timetable in the guide is an assumption taken from the previous class; the guide labels it as a suggestion.
-- `python artifacts/verify_lesson.py` was not rerun (no site file changed).
 
 ## Done in this session
 
-- artifacts/laboratorio-excel-dois-grupos.md: version 1 committed and pushed; version 2 written to disk and NOT committed.
+- artifacts/laboratorio-excel-dois-grupos.md: version 1 committed and pushed; version 2 committed and pushed in 28a200f.
 - Version 2 changes, all from the Opus review: timeline steps 1 to 4 rewritten (slide 3 recap in the opening, students get the cell map without the formula column, three-step audit with reset of yellow cells, Painel values as cell references); golden rule reworded to "dado do problema"; scoring per round; timetable suggestion; R4 extra table from row 13; Atingir Meta parameters (B6, 15200, B3); R4 split into two Painel rows (outflow 40.000,00 month 0, inflow 40.939,33 month 3); percentage-decimals error added.
-- docs/handoff/handoff_003.md (this file; this update is not committed).
+- docs/handoff/handoff_003.md (this file).
 
 ## Decisions and reasons
 
@@ -46,11 +47,11 @@ NAO REABRIR:
 
 ## Next steps, in order
 
-INTERRUPTED at step 1: version 2 was just written and nothing after it ran.
+All three planned steps are complete. Nothing is pending unless the teacher asks for one of these:
 
-1. Verify version 2: `python3 -c "import re; t=open('artifacts/laboratorio-excel-dois-grupos.md','rb').read(); print(t[:3]!=b'\xef\xbb\xbf'); s=t.decode('utf-8'); print(len(re.findall(r'\S+', s.split('## Parte 2')[0])))"`. Part 1 grew past the original 450-token limit; trim only if it no longer reads in under 5 minutes.
-2. Commit the guide and this handoff, then `git push -u origin claude/vigilant-brahmagupta-ipkdll`.
-3. Tell the teacher what the review changed and what stays unverified.
+1. Test the formulas in a real Excel or LibreOffice instance.
+2. Build a ready-made answer workbook (.xlsx).
+3. Open a pull request.
 
 ## Risks and pending items
 
@@ -60,4 +61,4 @@ INTERRUPTED at step 1: version 2 was just written and nothing after it ran.
 
 ## Resume prompt
 
-Continue the Excel lab task in /home/user/senac-uc14-tesouraria-black-friday on branch claude/vigilant-brahmagupta-ipkdll. Read docs/handoff/handoff_003.md and artifacts/laboratorio-excel-dois-grupos.md. Version 2 of the guide is on disk but uncommitted and unverified: run the check in "Next steps" step 1, confirm no lesson number changed, commit the guide and the handoff, push the branch, and give the teacher a short English summary of what the Opus review changed.
+Continue the Excel lab task in /home/user/senac-uc14-tesouraria-black-friday on branch claude/vigilant-brahmagupta-ipkdll. Read docs/handoff/handoff_003.md and artifacts/laboratorio-excel-dois-grupos.md. The guide is verified, committed and pushed. Do only what the teacher asks next; the optional follow-ups are listed in "Next steps".
